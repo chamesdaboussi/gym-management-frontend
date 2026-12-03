@@ -1,0 +1,14 @@
+<section class="panel">
+<h1>Formules</h1>
+<div class="toolbar"><a class="btn" routerLink="/plans/add">Ajouter</a>
+<input [(ngModel)]="search" placeholder="Rechercher..." aria-label="Rechercher">
+<button class="secondary" [disabled]="loading || deleting" (click)="load()">Actualiser</button></div>
+<p class="error" role="alert" *ngIf="error">{{ error }}</p>
+<p class="success" *ngIf="message">{{ message }}</p>
+<p *ngIf="loading">Chargement...</p>
+<p *ngIf="!loading && !error && filteredItems.length === 0">Aucun résultat.</p>
+<div class="table-wrap" *ngIf="!loading && filteredItems.length > 0"><table>
+<thead><tr><th>ID</th><th>Nom</th><th>Prix</th><th>Durée</th></tr></thead>
+<tbody><tr *ngFor="let item of filteredItems; let i = index" [ngClass]="{ highlight: i % 2 === 0 }">
+<td>{{ item.id }}</td><td>{{ item.name | uppercase }}</td><td>{{ item.price | currency:"TND":"code":"1.2-2" }}</td><td>{{ item.durationInDays | duration }}</td></tr></tbody>
+</table></div></section>

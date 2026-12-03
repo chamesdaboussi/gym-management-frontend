@@ -1,0 +1,64 @@
+/* Styles du composant PlanList (liste des formules) */
+
+/* ---------- Barre d'outils ---------- */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding: 14px;
+  background: var(--slate-100);
+  border-radius: var(--radius);
+}
+.toolbar input {
+  flex: 1 1 240px;
+  padding-left: 38px;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235b6b80' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px center;
+}
+
+.toolbar > .btn:first-child::before { content: "+"; font-size: 18px; line-height: 1; }
+
+/* ---------- Tableau ---------- */
+.table-wrap {
+  overflow: auto;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius);
+}
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--slate-200); }
+th {
+  position: sticky;
+  top: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--slate-500);
+  background: var(--slate-100);
+}
+tbody tr { transition: background var(--ease); }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: var(--green-100); }
+.highlight { background: #f8fafc; }
+
+/* ID : petite pastille */
+td:first-child { width: 70px; font-weight: 700; color: var(--slate-500); }
+/* Nom */
+td:nth-child(2) { font-weight: 700; letter-spacing: .02em; }
+/* Prix */
+td:nth-child(3) { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--green-700); }
+/* Duree : badge */
+tbody td:nth-child(4) {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue-700);
+}
+tbody td:nth-child(4)::before {
+  content: "\23F1  ";
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  th, td { padding: 10px; }
+}

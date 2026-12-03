@@ -1,0 +1,124 @@
+/* Styles du composant PlanForm (ajout / modification) */
+
+/* ---------- Carte centree ---------- */
+.panel {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 36px 40px;
+}
+h1 { margin-bottom: 6px; }
+
+/* Sous-titre sous le titre */
+form::before {
+  content: "Renseignez les informations de la formule. Les champs sont obligatoires.";
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin: 0 0 8px 18px;
+  font-size: 14px;
+  color: var(--slate-500);
+}
+
+/* ---------- Grille : Nom sur toute la largeur, Prix et Duree cote a cote ---------- */
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 20px;
+  max-width: 100%;
+  padding-top: 8px;
+}
+label[for="name"], #name, #name + .error { grid-column: 1 / -1; }
+label[for="name"] { grid-row: 2; }
+#name { grid-row: 3; }
+#name + .error { grid-row: 4; }
+
+label[for="price"] { grid-column: 1; grid-row: 5; }
+#price { grid-column: 1; grid-row: 6; }
+#price + .error { grid-column: 1; grid-row: 7; }
+
+label[for="durationInDays"] { grid-column: 2; grid-row: 5; }
+#durationInDays { grid-column: 2; grid-row: 6; }
+#durationInDays + .error { grid-column: 2; grid-row: 7; }
+
+.form-actions { grid-column: 1 / -1; grid-row: 8; }
+
+/* ---------- Libelles ---------- */
+label {
+  display: block;
+  margin: 20px 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--navy-600);
+}
+label::after { content: " *"; color: var(--red-600); }
+
+/* ---------- Champs ---------- */
+form input {
+  display: block;
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  font-size: 16px;
+  background-color: var(--slate-100);
+  border-color: transparent;
+}
+form input:hover { background-color: #e9eef4; }
+form input:focus { background-color: var(--white); }
+
+/* Unites affichees dans les champs */
+#price, #durationInDays {
+  padding-right: 70px;
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+#price {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Ctext x='40' y='15' text-anchor='end' font-family='Segoe UI,Arial' font-size='13' font-weight='700' fill='%235b6b80'%3ETND%3C/text%3E%3C/svg%3E");
+}
+#durationInDays {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='20'%3E%3Ctext x='44' y='15' text-anchor='end' font-family='Segoe UI,Arial' font-size='13' font-weight='700' fill='%235b6b80'%3Ejours%3C/text%3E%3C/svg%3E");
+}
+
+/* Cacher les petites fleches des champs nombre */
+input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* ---------- Validation ---------- */
+input.ng-invalid.ng-touched {
+  border-color: var(--red-600);
+  background-color: var(--red-50);
+}
+input.ng-valid.ng-touched { border-color: var(--green-600); }
+.error { margin: 8px 0 0; font-size: 13px; }
+
+/* ---------- Boutons ---------- */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--slate-200);
+}
+.form-actions button,
+.form-actions .btn { min-width: 140px; height: 46px; font-size: 15px; }
+.form-actions button::before { content: "\2713"; font-weight: 800; }
+.form-actions .btn.secondary {
+  order: -1;
+  color: var(--navy-600);
+  background: var(--white);
+  box-shadow: inset 0 0 0 1.5px var(--slate-300);
+}
+.form-actions .btn.secondary:hover { background: var(--slate-100); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .panel { padding: 24px 18px; }
+  form { grid-template-columns: 1fr; }
+  label[for="durationInDays"], #durationInDays, #durationInDays + .error,
+  label[for="price"], #price, #price + .error { grid-column: 1; grid-row: auto; }
+  label[for="name"], #name, #name + .error, .form-actions { grid-row: auto; }
+  .form-actions { flex-direction: column-reverse; }
+  .form-actions > * { width: 100%; }
+}
