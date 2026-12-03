@@ -1,0 +1,14 @@
+<section class="panel">
+<h1>Réservations</h1>
+<div class="toolbar"><a class="btn" routerLink="/bookings/add">Ajouter</a>
+<input [(ngModel)]="search" placeholder="Rechercher..." aria-label="Rechercher">
+<button class="secondary" [disabled]="loading || deleting" (click)="load()">Actualiser</button></div>
+<p class="error" role="alert" *ngIf="error">{{ error }}</p>
+<p class="success" *ngIf="message">{{ message }}</p>
+<p *ngIf="loading">Chargement...</p>
+<p *ngIf="!loading && !error && filteredItems.length === 0">Aucun résultat.</p>
+<div class="table-wrap" *ngIf="!loading && filteredItems.length > 0"><table>
+<thead><tr><th>ID</th><th>Membre</th><th>Séance</th><th>Réservation</th><th>Actions</th></tr></thead>
+<tbody><tr *ngFor="let item of filteredItems; let i = index" [ngClass]="{ highlight: i % 2 === 0 }">
+<td>{{ item.id }}</td><td>{{ item.member?.fullName }}</td><td>{{ item.session?.title | displayValue }}</td><td>{{ item.bookingDate | date:"dd/MM/yyyy" }}</td><td><app-row-actions [id]="item.id!" path="/bookings" [editable]="false" [busy]="deleting" (remove)="deleteItem($event)"></app-row-actions></td></tr></tbody>
+</table></div></section>
