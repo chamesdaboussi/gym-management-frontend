@@ -1,0 +1,14 @@
+<section class="panel">
+<div class="module-heading"><div><div class="eyebrow">ESPACE GESTION / 02</div><h1>Coachs</h1><p>Organisez les entraîneurs.</p></div><img src="/images/coach.svg" alt=""></div>
+<div class="toolbar"><a class="btn" routerLink="/coaches/add">+ Ajouter</a>
+<input [(ngModel)]="search" placeholder="Rechercher..." aria-label="Rechercher">
+<button class="secondary" [disabled]="loading || deleting" (click)="load()">Actualiser</button></div>
+<p class="error" role="alert" *ngIf="error">{{ error }}</p>
+<p class="success" *ngIf="message">{{ message }}</p>
+<p *ngIf="loading">Chargement...</p>
+<p *ngIf="!loading && !error && filteredItems.length === 0">Aucun résultat.</p>
+<div class="table-wrap" *ngIf="!loading && filteredItems.length > 0"><table>
+<thead><tr><th>ID</th><th>Nom</th><th>Téléphone</th><th>Spécialité</th><th>Actions</th></tr></thead>
+<tbody><tr *ngFor="let item of filteredItems; let i = index" [ngClass]="{ highlight: i % 2 === 0 }">
+<td>{{ item.id | reference }}</td><td>{{ item.fullName | uppercase }}</td><td>{{ item.phone }}</td><td>{{ item.specialty }}</td><td><app-row-actions [id]="item.id!" path="/coaches" [editable]="true" [busy]="deleting" (remove)="deleteItem($event)"></app-row-actions></td></tr></tbody>
+</table></div></section>

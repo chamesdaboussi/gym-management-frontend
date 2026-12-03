@@ -1,0 +1,14 @@
+<section class="panel">
+<div class="module-heading"><div><div class="eyebrow">ESPACE GESTION / 03</div><h1>Séances</h1><p>Planifiez les entraînements.</p></div><img src="/images/session.svg" alt=""></div>
+<div class="toolbar"><a class="btn" routerLink="/sessions/add">+ Ajouter</a>
+<input [(ngModel)]="search" placeholder="Rechercher..." aria-label="Rechercher">
+<button class="secondary" [disabled]="loading || deleting" (click)="load()">Actualiser</button></div>
+<p class="error" role="alert" *ngIf="error">{{ error }}</p>
+<p class="success" *ngIf="message">{{ message }}</p>
+<p *ngIf="loading">Chargement...</p>
+<p *ngIf="!loading && !error && filteredItems.length === 0">Aucun résultat.</p>
+<div class="table-wrap" *ngIf="!loading && filteredItems.length > 0"><table>
+<thead><tr><th>ID</th><th>Titre</th><th>Date</th><th>Capacité</th><th>Coach</th><th>Actions</th></tr></thead>
+<tbody><tr *ngFor="let item of filteredItems; let i = index" [ngClass]="{ highlight: i % 2 === 0 }">
+<td>{{ item.id | reference }}</td><td>{{ item.title | uppercase }}</td><td>{{ item.date | date:"dd/MM/yyyy HH:mm" }}</td><td>{{ item.capacity }}</td><td>{{ item.coach?.fullName }}</td><td><app-row-actions [id]="item.id!" path="/sessions" [editable]="true" [busy]="deleting" (remove)="deleteItem($event)"></app-row-actions></td></tr></tbody>
+</table></div></section>
