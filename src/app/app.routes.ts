@@ -1,0 +1,9 @@
+import { Routes } from '@angular/router';
+import { Home } from './components/home/home';
+import { memberRoutes } from './routes/member.routes';
+import { coachRoutes } from './routes/coach.routes';
+import { sessionRoutes } from './routes/session.routes';
+import { planRoutes } from './routes/plan.routes';
+import { subscriptionRoutes } from './routes/subscription.routes';
+import { bookingRoutes } from './routes/booking.routes';
+export const routes: Routes = [{path:'',component:Home,pathMatch:'full'},...memberRoutes,...coachRoutes,...sessionRoutes,...planRoutes,...subscriptionRoutes,...bookingRoutes,{path:'**',redirectTo:''}];

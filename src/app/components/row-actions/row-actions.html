@@ -1,0 +1,5 @@
+<div class="actions">
+  <a class="btn secondary" [routerLink]="[path, id]">Détails</a>
+  <a *ngIf="editable" class="btn" [routerLink]="[path, 'edit', id]">Modifier</a>
+  <button type="button" class="danger" [disabled]="busy" (click)="deleteItem()">Supprimer</button>
+</div>
