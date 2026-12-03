@@ -1,0 +1,17 @@
+<section class="panel">
+  <h1>Détails — Abonnements</h1>
+  <p *ngIf="loading">Chargement...</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <div *ngIf="item">
+    <dl>
+      <dt>ID</dt><dd>{{ item.id }}</dd>
+      <dt>Membre</dt><dd>{{ item.member?.fullName }}</dd>
+      <dt>Formule</dt><dd>{{ item.plan?.name }}</dd>
+      <dt>Début</dt><dd>{{ item.startDate | date:"dd/MM/yyyy" }}</dd>
+      <dt>Fin</dt><dd>{{ item.endDate | date:"dd/MM/yyyy" }}</dd>
+    </dl>
+  </div>
+
+  <a class="btn secondary" routerLink="/subscriptions">Retour</a>
+</section>

@@ -1,0 +1,62 @@
+
+<section class="panel">
+  <h1>{{ id === null ? 'Ajouter' : 'Modifier' }} — Abonnements</h1>
+
+  <p *ngIf="loading || pendingOptions">Chargement...</p>
+
+  <p class="error" role="alert" *ngIf="error">
+    {{ error }}
+  </p>
+
+  <p class="status">Les dates sont calculées par Spring Boot.</p>
+
+  <form
+    *ngIf="!loading && !loadFailed && !optionError && !pendingOptions"
+    [formGroup]="form"
+    (ngSubmit)="save()"
+  >
+    <label for="memberId">Membre</label>
+
+    <select id="memberId" formControlName="memberId">
+      <option [ngValue]="null">Choisir...</option>
+      <option *ngFor="let item of memberOptions" [ngValue]="item.id">
+        {{ item.fullName }}
+      </option>
+    </select>
+
+    <div *ngIf="invalid('memberId')" class="error">
+      Ce champ est obligatoire.
+    </div>
+
+    <label for="planId">Formule</label>
+
+    <select id="planId" formControlName="planId">
+      <option [ngValue]="null">Choisir...</option>
+      <option *ngFor="let item of planOptions" [ngValue]="item.id">
+        {{ item.name }}
+      </option>
+    </select>
+
+    <div *ngIf="invalid('planId')" class="error">
+      Ce champ est obligatoire.
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="saving">
+        Enregistrer
+      </button>
+
+      <a class="btn secondary" routerLink="/subscriptions">
+        Annuler
+      </a>
+    </div>
+  </form>
+
+  <a
+    *ngIf="loadFailed || optionError"
+    class="btn secondary"
+    routerLink="/subscriptions"
+  >
+    Retour
+  </a>
+</section>
