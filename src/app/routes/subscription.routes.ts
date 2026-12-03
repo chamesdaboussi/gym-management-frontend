@@ -1,3 +1,9 @@
 import { Routes } from '@angular/router';
-import { Pending } from '../components/pending/pending';
-export const subscriptionRoutes: Routes = [{path:'subscriptions',component:Pending,data:{title:'Abonnements'}}];
+import { SubscriptionList } from '../components/subscription-list/subscription-list';
+import { SubscriptionForm } from '../components/subscription-form/subscription-form';
+import { SubscriptionDetail } from '../components/subscription-detail/subscription-detail';
+export const subscriptionRoutes: Routes = [
+{path:'subscriptions',component:SubscriptionList},
+{path:'subscriptions/add',component:SubscriptionForm},
+{path:'subscriptions/:id',component:SubscriptionDetail}
+];
